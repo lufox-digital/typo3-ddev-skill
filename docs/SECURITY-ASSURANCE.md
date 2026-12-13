@@ -14,7 +14,7 @@ This document states what a user can expect from this repository in terms of sec
 | Prerequisite check | `skills/typo3-ddev/scripts/validate-prerequisites.sh` | On the user's machine. |
 | Provisioner without DDEV | `skills/typo3-ddev/scripts/provision-without-ddev.sh` | Inside a container that already exists (CI, devcontainer, agent harness), usually as root, because it writes the Apache configuration. |
 | Checkpoints | `skills/typo3-ddev/checkpoints.yaml` | Only when an assessment tool runs them in a user's project. |
-| Repository checks | `.pre-commit-config.yaml`, `tests/*.sh` | On contributors' machines (`.envrc` installs the pre-commit hooks) and in this repository's CI. |
+| Repository checks | `.pre-commit-config.yaml`, `tests/*.sh` | On contributors' machines (`.envrc` installs the pre-commit hooks); in this repository's CI, `tests/*.sh` and CI's own copies of the linters. |
 
 The environment this skill builds is for local development and testing. It is not a production setup: it uses well-known default credentials and relaxed TYPO3 settings on purpose (see [What a user cannot expect](#what-a-user-cannot-expect)). The repository ships no server component and no container image of its own, stores nothing and handles no accounts.
 
