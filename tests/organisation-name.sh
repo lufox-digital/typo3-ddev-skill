@@ -16,6 +16,7 @@ pattern="(uses|repository|repo|[A-Z_]+_REPO): *[\"']?(https://github\.com/)?${or
 pattern+="|(ghcr\.io|raw\.githubusercontent\.com)/${org}"
 pattern+="|${org}${name}/\.github/workflows/${name}@"
 pattern+="|(install-plugin|marketplace add|git clone|skills add) +(https://)?(github\.com/)?${org}"
+pattern+="|(-R|--repo) +${org}|gh [a-z]+ [a-z]+ +${org}|github:${org}|org:${org%/}"
 
 hits="$(git grep -nE "$pattern" -- . ':!CHANGELOG.md' ':!docs' ':!tests' ':!*evals.json')"
 case $? in
