@@ -297,7 +297,7 @@ Catch all emails sent by TYPO3 for testing:
 
 #### Ofelia (TYPO3 Scheduler Automation)
 
-Automate TYPO3 scheduler tasks with **ghcr.io/netresearch/ofelia**:
+Automate TYPO3 scheduler tasks with **ghcr.io/lufox-digital/ofelia**:
 
 ```bash
 # Copy Ofelia configuration
@@ -310,7 +310,7 @@ ddev restart
 docker logs -f ddev-{{DDEV_SITENAME}}-ofelia
 ```
 
-**Image**: `ghcr.io/netresearch/ofelia:latest` (GitHub Container Registry - TYPO3-optimized fork)
+**Image**: `ghcr.io/lufox-digital/ofelia:latest` (GitHub Container Registry - TYPO3-optimized fork)
 **Default Schedule**: TYPO3 scheduler runs every 1 minute for all versions
 **Cache Warmup**: Every 1 hour for v13
 
@@ -418,6 +418,6 @@ cp .ddev/templates/README-SERVICES.md.optional .ddev/README-SERVICES.md
 
 **Important Notes**:
 - DDEV v1.24.8 requires `docker-compose.*.yaml` naming (auto-loads from `.ddev/`)
-- Ofelia image: `ghcr.io/netresearch/ofelia:latest` (not Docker Hub)
+- Ofelia image: `ghcr.io/lufox-digital/ofelia:latest` (not Docker Hub)
 - Ofelia command: `daemon --docker-events` (not `--docker`)
 - Redis config must NOT be `.yaml` (DDEV tries to parse it as config)
