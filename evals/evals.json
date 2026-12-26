@@ -335,10 +335,17 @@
       },
       {
         "type": "content_contains",
-        "value": "ghcr.io/netresearch/ofelia",
+        "value": "ghcr.io/lufox-digital/ofelia",
         "description": "Uses the correct Netresearch Ofelia image"
       }
-    ]
+    ],
+    "samples": {
+      "passing": "Run the Ofelia scheduler as a DDEV service with the image ghcr.io/lufox-digital/ofelia:latest and give the web container a job label that calls vendor/bin/typo3 scheduler:run every minute.",
+      "failing": [
+        "Add a cron entry on the host that calls ddev exec vendor/bin/typo3 scheduler:run.",
+        "Use ofelia with the image mcuadros/ofelia:latest from Docker Hub."
+      ]
+    }
   },
   {
     "name": "credentials",

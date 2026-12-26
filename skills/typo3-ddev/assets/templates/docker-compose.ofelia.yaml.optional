@@ -1,6 +1,6 @@
 # Ofelia configuration for TYPO3 scheduler jobs
 # This runs the TYPO3 scheduler every minute
-# Uses ghcr.io/netresearch/ofelia (TYPO3-optimized fork)
+# Uses ghcr.io/lufox-digital/ofelia (TYPO3-optimized fork)
 
 services:
   web:
