@@ -335,7 +335,7 @@
       },
       {
         "type": "content_contains",
-        "value": "ghcr.io/netresearch/ofelia",
+        "value": "ghcr.io/lufox-digital/ofelia",
         "description": "Uses the correct Netresearch Ofelia image"
       }
     ]

@@ -80,7 +80,7 @@ open "http://$(docker port ddev-{{DDEV_SITENAME}}-mailpit 8025)"
 ### 3. Ofelia (Cron/Scheduler)
 
 **Container**: `ddev-rte-ckeditor-image-ofelia`
-**Image**: `ghcr.io/netresearch/ofelia:latest`
+**Image**: `ghcr.io/lufox-digital/ofelia:latest`
 
 **Purpose**: Run TYPO3 scheduler tasks automatically
 
