@@ -30,10 +30,11 @@ vendor/bin/typo3 setup \
   --admin-user-password='Joh316!!' \
   --admin-email=admin@example.com \
   --project-name="Extension Dev v13" \
-  --server-type=other --no-interaction --force
+  --server-type=other --no-interaction
+vendor/bin/typo3 extension:setup
 ```
 
-The driver of the command is called `sqlite`; `pdo_sqlite` is the name that TYPO3 then writes into `settings.php`. There is no option for the path: TYPO3 creates `var/sqlite/cms-<hash>.sqlite`. PHP needs the extension `pdo_sqlite`, which `php -m` lists. Run with TYPO3 13.4 and 14.3 on 2026-12-27.
+The driver of the command is called `sqlite`; `pdo_sqlite` is the name that TYPO3 then writes into `settings.php`. There is no option for the path: TYPO3 creates `var/sqlite/cms-<hash>.sqlite`. PHP needs the extension `pdo_sqlite`, which `php -m` lists. Without `--force`, the command stops with exit code 1 in an instance that already has settings and leaves them as they are. Run with TYPO3 13.4 and 14.3 on 2026-12-27.
 
 No `.ddev/config.yaml` database block needed. Startup is 5-10s faster and ~900 MB RAM / 744 MB disk lighter than a MariaDB container, with perfect per-version isolation (`v11`/`v12`/`v13` each get their own `.sqlite` file). SQLite is **development only** — switch to MariaDB if the extension gains custom SQL or tables, and run a final compatibility pass on MariaDB before release.
 

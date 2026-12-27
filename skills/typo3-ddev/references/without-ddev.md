@@ -79,7 +79,7 @@ about the database connection, and use this command in place of the
 vendor/bin/typo3 setup --driver=sqlite \
     --admin-username=admin --admin-user-password='<password>' \
     --admin-email=admin@example.com --project-name='<name>' \
-    --server-type=other --no-interaction --force
+    --server-type=other --no-interaction
 vendor/bin/typo3 extension:setup
 ```
 
