@@ -71,6 +71,23 @@ vendor/bin/typo3 setup --driver=mysqli --host="$DB_HOST" --port=3306 \
 vendor/bin/typo3 extension:setup
 ```
 
+For a short test without a database server, SQLite is enough. Skip the section
+about the database connection, and use this command in place of the
+`typo3 setup` command above:
+
+```bash
+vendor/bin/typo3 setup --driver=sqlite \
+    --admin-username=admin --admin-user-password='<password>' \
+    --admin-email=admin@example.com --project-name='<name>' \
+    --server-type=other --no-interaction
+vendor/bin/typo3 extension:setup
+```
+
+The PHP that runs it needs the extension `pdo_sqlite`. Check with
+`php -m | grep pdo_sqlite`, because a PHP without it lists only the drivers that it
+has and answers `The connection type "sqlite" does not exist`. The images
+`ghcr.io/typo3/core-testing-php<version>` have the extension.
+
 Then a site configuration under `config/sites/<identifier>/config.yaml`, whose
 `base` must match the hostname you will serve under.
 
